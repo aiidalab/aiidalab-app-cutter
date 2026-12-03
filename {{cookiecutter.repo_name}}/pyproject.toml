@@ -54,3 +54,7 @@ issues = "{{cookiecutter.issue_tracker_url}}"
 
 [tool.ruff]
 line-length = 88
+
+# Enable return-type inference in ty type checker
+[tool.ty.analysis]
+return-type-inference = "always"

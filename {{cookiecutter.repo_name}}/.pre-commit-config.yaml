@@ -12,6 +12,7 @@ repos:
       - id: check-yaml
       - id: check-toml
 
+  # ruff: A python linter, see https://docs.astral.sh/ruff/
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.3
     hooks:
@@ -19,6 +20,15 @@ repos:
       args: [--fix, --show-fixes, --exit-non-zero-on-fix]
     - id: ruff-format
 
+  # ty: python type checker, see https://docs.astral.sh/ty/
+  # Note that the type checker is useful even if you don't use
+  # explicit typing, because it can automatically infer types in many cases.
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.0.0
+    hooks:
+    - id: ty
+
+  # Automatically remove output cells in Jupyter notebooks.
   - repo: https://github.com/kynan/nbstripout
     rev: 0.9.1
     hooks:
